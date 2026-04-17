@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizify - Interactive Quizzes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <header class="app-header">
+            <h1 class="logo">✨ Quizify</h1>
+        </header>
+        
+        <main id="main-content" class="main-content">
+            <!-- Dynamic Content Injected Here -->
+        </main>
+    </div>
+
+    <!-- Templates -->
+    <template id="tpl-home">
+        <div class="home-screen view-enter">
+            <div class="hero-section">
+                <h2>Welcome to Quizify</h2>
+                <p>Select a topic below and put your knowledge to the test, or jump into a randomly selected quiz.</p>
+                <button id="btn-random-quiz" class="btn btn-primary" style="margin-top: 1.5rem;">Start Random Quiz</button>
+            </div>
+            <div class="quizzes-grid" id="quizzes-grid">
+                <!-- Quiz Cards Go Here -->
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-quiz-card">
+        <div class="quiz-card">
+            <div class="quiz-icon"></div>
+            <h3 class="quiz-title"></h3>
+            <p class="quiz-desc"></p>
+            <button class="btn btn-outline btn-start">Start Quiz</button>
+        </div>
+    </template>
+
+    <template id="tpl-question">
+        <div class="question-screen view-enter">
+            <header class="question-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <span class="question-indicator" id="question-indicator">Question 1/5</span>
+            </header>
+            <div class="question-body">
+                <h2 id="question-text"></h2>
+                <div class="options-container" id="options-container">
+                    <!-- Options Go Here -->
+                </div>
+            </div>
+            <footer class="question-footer">
+                <div id="feedback-message" class="feedback-message hidden"></div>
+                <!-- Buttons are unhidden conditionally -->
+                <button id="btn-submit" class="btn btn-primary" disabled>Submit Answer</button>
+                <button id="btn-next" class="btn btn-primary hidden">Next Question</button>
+            </footer>
+        </div>
+    </template>
+
+    <template id="tpl-results">
+        <div class="results-screen view-enter">
+            <h2>Quiz Complete!</h2>
+            <div class="score-container">
+                <div class="score-circle">
+                    <span id="score-text"></span>
+                </div>
+            </div>
+            <p id="score-message" class="score-message"></p>
+            
+            <div class="results-review" id="results-review">
+                <h3>Review</h3>
+                <!-- Review Items Go Here -->
+            </div>
+
+            <button id="btn-home" class="btn btn-primary">Return Home</button>
+        </div>
+    </template>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
